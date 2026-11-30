@@ -76,11 +76,11 @@ export const PostComposer: React.FC<PostComposerProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim()) {
+    if (!showPollBuilder && !title.trim()) {
       setError('Please provide a post title');
       return;
     }
-    if (!body.trim()) {
+    if (!showPollBuilder && !body.trim()) {
       setError('Please write some content for your post');
       return;
     }
