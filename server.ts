@@ -700,12 +700,10 @@ app.post('/api/posts', requireAuth, async (req: Request, res: Response) => {
     const { title, body, category = 'General', roomId, poll } = req.body;
     const db = getDb();
 
-    if (!title || !title.trim()) {
-      return res.status(400).json({ error: 'Post title is required' });
-    }
-    if (!body || !body.trim()) {
-      return res.status(400).json({ error: 'Post content is required' });
-    }
+    const finalTitle = String(title || '').trim() || String(poll?.question || '').trim();
+    const finalBody = String(body || '').trim();
+    if (!finalTitle) return res.status(400).json({ error: 'Post title is required' });
+    if (!poll && !finalBody) return res.status(400).json({ error: 'Post content is required' });
 
     const cleanRoomId = roomId && isValidUuid(roomId) ? roomId : null;
     if (roomId && !cleanRoomId) {
