@@ -56,6 +56,7 @@ const MainAppContent: React.FC = () => {
   const [feedTab, setFeedTab] = useState<'for-you' | 'latest' | 'trending'>('for-you');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchTerm, setSearchTerm] = useState<string>('');
+  const [onlineCount, setOnlineCount] = useState<number>(1);
 
   // Rooms Discovery State
   const [roomsTab, setRoomsTab] = useState<'all' | 'my-rooms'>('all');
