@@ -144,7 +144,7 @@ export const DiscussionDetailModal: React.FC<DiscussionDetailModalProps> = ({
                       aria-label={`View profile of ${post.author.alias}`}
                       className="rounded-2xl"
                     >
-                      <Avatar seed={post.author.avatar_seed || post.author.alias} size="md" />
+                      <Avatar seed={post.author.avatar_seed || post.author.alias} avatarStyle={post.author.avatar_style} gender={(post.author as any).gender} size="md" />
                     </button>
                     <div>
                       <button
@@ -307,7 +307,7 @@ export const DiscussionDetailModal: React.FC<DiscussionDetailModalProps> = ({
                               aria-label={`View profile of ${comment.author.alias}`}
                               className="rounded-lg"
                             >
-                              <Avatar seed={comment.author.avatar_seed || comment.author.alias} size="xs" />
+                              <Avatar seed={comment.author.avatar_seed || comment.author.alias} avatarStyle={(comment.author as any).avatar_style} gender={(comment.author as any).gender} size="xs" />
                             </button>
                             <span className="font-semibold text-[var(--neu-heading)]">
                               {comment.author.alias}
