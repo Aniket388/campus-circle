@@ -408,7 +408,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
 
                   <button
                     type="submit"
-                    disabled={loading || !title.trim() || !body.trim()}
+                    disabled={loading || (!showPollBuilder && (!title.trim() || !body.trim()))}
                     className="neu-btn-accent px-5 py-2 text-xs disabled:opacity-45"
                   >
                     <span>{loading ? 'Posting...' : 'Post Anonymously'}</span>
