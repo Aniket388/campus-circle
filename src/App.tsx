@@ -261,9 +261,15 @@ const MainAppContent: React.FC = () => {
               <div className="card p-5 sm:p-6 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="min-w-0">
-                    <h1 className="text-xl sm:text-2xl font-bold text-[var(--neu-heading)] tracking-tight">
-                      Campus Feed
-                    </h1>
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      <h1 className="text-xl sm:text-2xl font-bold text-[var(--neu-heading)] tracking-tight">
+                        Campus Feed
+                      </h1>
+                      <span className="neu-inset-sm px-2.5 py-1 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--neu-heading)]">
+                        <span className="w-2 h-2 rounded-full bg-[var(--neu-success)] animate-pulse" />
+                        <span>{onlineCount} online</span>
+                      </span>
+                    </div>
                     <p className="text-xs sm:text-sm text-[var(--neu-text)] mt-1">
                       Verified NIET discussions and anonymous polls across {CATEGORIES.length} channels.
                     </p>
