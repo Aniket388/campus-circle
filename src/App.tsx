@@ -120,7 +120,36 @@ const MainAppContent: React.FC = () => {
     }
     api.getRooms().then((res) => setRooms(res.rooms)).catch(() => {});
   }, [currentUser]);
+  // Real-time online student counter via Supabase Presence
+  useEffect(() => {
+    if (!currentUser || !supabase) return;
 
+    const channel = supabase.channel('campus-circle-online', {
+      config: {
+        presence: {
+          key: currentUser.alias || 'student',
+        },
+      },
+    });
+
+    channel
+      .on('presence', { event: 'sync' }, () => {
+        const state = channel.presenceState();
+        setOnlineCount(Math.max(1, Object.keys(state).length));
+      })
+      .subscribe(async (status) => {
+        if (status === 'SUBSCRIBED') {
+          await channel.track({
+            alias: currentUser.alias,
+            online_at: new Date().toISOString(),
+          });
+        }
+      });
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [currentUser]);
   const handleJoinRoom = async (roomId: string) => {
     try {
       const res = await api.joinRoom(roomId);
