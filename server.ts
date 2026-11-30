@@ -857,6 +857,7 @@ app.get('/api/posts/:id', requireAuth, async (req: Request, res: Response) => {
         created_at: c.created_at,
         author: {
           alias: cAuthor?.alias || 'NIET-Student',
+          gender: cAuthor?.gender || '',
           avatar_seed: cAuthor?.avatar_seed || cAuthor?.alias || 'student',
           avatar_style: cAuthor?.avatar_style === 'pink' ? 'pink' : 'blue',
         },
@@ -876,6 +877,7 @@ app.get('/api/posts/:id', requireAuth, async (req: Request, res: Response) => {
         created_at: post.created_at,
         author: {
           alias: postAuthor?.alias || 'NIET-Student',
+          gender: postAuthor?.gender || '',
           avatar_seed: postAuthor?.avatar_seed || postAuthor?.alias || 'student',
           avatar_style: postAuthor?.avatar_style === 'pink' ? 'pink' : 'blue',
         },
