@@ -24,6 +24,7 @@ import { BlockModal } from './components/modals/BlockModal';
 import { AppLogo } from './components/common/AppLogo';
 import { Post, Room } from './types';
 import { api } from './lib/api';
+import { supabase } from './lib/supabase';
 import { CATEGORIES, getCategoryTheme } from './lib/theme';
 import {
   PlusCircle,
