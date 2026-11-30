@@ -71,12 +71,9 @@ function formatCurrentUserPayload(priv: any, pub: any) {
   };
 }
 
-/**
- * Batch-fetches public_profiles for an array of user UUIDs (avoids PostgREST FK join issues).
- */
-async function getPublicProfilesMap(userIds: string[]): Promise> {
+async function getPublicProfilesMap(userIds: string[]) {
   const uniqueIds = Array.from(new Set(userIds.filter(Boolean)));
-  const map = new Map<string, any>();
+  const map: any = new Map();
   if (uniqueIds.length === 0) return map;
 
   const { data } = await getDb()
@@ -90,16 +87,13 @@ async function getPublicProfilesMap(userIds: string[]): Promise> {
   return map;
 }
 
-/**
- * Returns Set of all user IDs blocked by OR blocking the given userId.
- */
-async function getBlockedUserIds(userId: string): Promise<Set<string>> {
+async function getBlockedUserIds(userId: string) {
   const { data } = await getDb()
     .from('blocks')
     .select('blocker_id, blocked_id')
     .or(`blocker_id.eq.${userId},blocked_id.eq.${userId}`);
 
-  const blocked = new Set<string>();
+  const blocked: any = new Set();
   for (const row of data || []) {
     if (row.blocker_id === userId) blocked.add(row.blocked_id);
     if (row.blocked_id === userId) blocked.add(row.blocker_id);
@@ -107,9 +101,6 @@ async function getBlockedUserIds(userId: string): Promise<Set<string>> {
   return blocked;
 }
 
-/**
- * Looks up a room safely by either UUID or slug.
- */
 async function findRoomByIdOrSlug(idOrSlug: string) {
   const db = getDb();
   const query = isValidUuid(idOrSlug)
@@ -119,9 +110,6 @@ async function findRoomByIdOrSlug(idOrSlug: string) {
   return data;
 }
 
-/**
- * Ensures a verified Supabase Auth user (@niet.co.in) has rows in private_profiles & public_profiles.
- */
 async function syncVerifiedSupabaseUser(sbUser: { id: string; email?: string | null }) {
   const emailCheck = validateNietEmail(sbUser.email || '');
   if (!emailCheck.valid || !emailCheck.normalizedEmail) {
@@ -285,7 +273,6 @@ app.post('/api/auth/supabase-sync', async (req: Request, res: Response) => {
   }
 });
 
-// Direct password login fallback (verifies directly against Supabase Auth)
 app.post('/api/auth/login', async (req: Request, res: Response) => {
   try {
     const { email, password } = req.body || {};
@@ -330,7 +317,6 @@ app.post('/api/auth/login', async (req: Request, res: Response) => {
   }
 });
 
-// Guard legacy local-only OTP endpoints so production exclusively uses Supabase Email OTP
 app.post('/api/auth/otp/request', (_req: Request, res: Response) => {
   return res.status(503).json({
     error: 'Email OTP is handled directly via Supabase Auth. Please check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.',
@@ -355,7 +341,6 @@ app.post('/api/auth/set-password', requireAuth, async (req: Request, res: Respon
 
     const db = getDb();
 
-    // If changing an existing password from Settings, verify currentPassword first
     if (Boolean(user.password_set)) {
       if (!currentPassword || typeof currentPassword !== 'string') {
         return res.status(400).json({ error: 'Current password is required to change an existing password.' });
@@ -441,7 +426,6 @@ async function handleProfileBuilderSave(req: Request, res: Response) {
 
     const cleaned = validation.cleaned;
 
-    // Check case-insensitive alias uniqueness
     const { data: aliasConflict } = await db
       .from('public_profiles')
       .select('user_id')
@@ -598,11 +582,10 @@ app.get('/api/posts', requireAuth, async (req: Request, res: Response) => {
       db.from('rooms').select('id, name, slug, join_policy'),
     ]);
 
-    const activeMemberRoomIds = new Set((memberRowsRes.data || []).map((r: any) => r.room_id));
-    const roomMap = new Map<string, any>();
+    const activeMemberRoomIds: any = new Set((memberRowsRes.data || []).map((r: any) => r.room_id));
+    const roomMap: any = new Map();
     for (const r of roomsRes.data || []) roomMap.set(r.id, r);
 
-    // Filter out blocked authors & unauthorized private rooms
     let filtered = (rawPosts || []).filter((p: any) => {
       if (blockedIds.has(p.author_id)) return false;
       if (!roomId && p.room_id) {
@@ -615,7 +598,6 @@ app.get('/api/posts', requireAuth, async (req: Request, res: Response) => {
       return true;
     });
 
-    // Apply tab sorting
     if (tab === 'trending') {
       filtered.sort(
         (a: any, b: any) =>
@@ -669,12 +651,12 @@ app.get('/api/posts', requireAuth, async (req: Request, res: Response) => {
         : Promise.resolve({ data: [] }),
     ]);
 
-    const voteMap = new Map<string, number>();
+    const voteMap: any = new Map();
     for (const v of votesRes.data || []) voteMap.set(v.target_id, v.vote_value);
 
-    const bookmarkSet = new Set<string>((bookmarksRes.data || []).map((b: any) => b.post_id));
+    const bookmarkSet: any = new Set((bookmarksRes.data || []).map((b: any) => b.post_id));
 
-    const pollVoteMap = new Map<string, string>();
+    const pollVoteMap: any = new Map();
     for (const pv of pollVotesRes.data || []) pollVoteMap.set(pv.post_id, pv.option_id);
 
     const enriched = filtered.map((post: any) => {
@@ -1003,13 +985,12 @@ app.post('/api/posts/:id/poll/vote', requireAuth, async (req: Request, res: Resp
       { onConflict: 'post_id,user_id' }
     );
 
-    // Recalculate authoritative vote counts from poll_votes table
     const { data: allPollVotes } = await db
       .from('poll_votes')
       .select('option_id')
       .eq('post_id', id);
 
-    const counts = new Map<string, number>();
+    const counts: any = new Map();
     for (const row of allPollVotes || []) {
       const key = String(row.option_id);
       counts.set(key, (counts.get(key) || 0) + 1);
@@ -1194,8 +1175,8 @@ app.get('/api/rooms', requireAuth, async (req: Request, res: Response) => {
         .eq('status', 'pending'),
     ]);
 
-    const memberCountMap = new Map<string, number>();
-    const myRoleMap = new Map<string, string>();
+    const memberCountMap: any = new Map();
+    const myRoleMap: any = new Map();
     for (const m of membersRes.data || []) {
       memberCountMap.set(m.room_id, (memberCountMap.get(m.room_id) || 0) + 1);
       if (m.user_id === currentUserId) {
@@ -1203,12 +1184,12 @@ app.get('/api/rooms', requireAuth, async (req: Request, res: Response) => {
       }
     }
 
-    const postCountMap = new Map<string, number>();
+    const postCountMap: any = new Map();
     for (const p of postsRes.data || []) {
       postCountMap.set(p.room_id, (postCountMap.get(p.room_id) || 0) + 1);
     }
 
-    const pendingRoomIds = new Set((pendingReqsRes.data || []).map((r: any) => r.room_id));
+    const pendingRoomIds: any = new Set((pendingReqsRes.data || []).map((r: any) => r.room_id));
 
     let enriched = roomList.map((room: any) => {
       const myRole = myRoleMap.get(room.id) || null;
@@ -1522,7 +1503,6 @@ app.post('/api/rooms/:id/requests/:requestId', requireAuth, async (req: Request,
 
 // ==============================================================================
 // PERSONAL CHAT REQUESTS & DIRECT MESSAGING API
-// (Note: /api/messages/requests routes MUST remain above /api/messages/:conversationId)
 // ==============================================================================
 
 app.get('/api/messages/requests', requireAuth, async (req: Request, res: Response) => {
@@ -1769,7 +1749,7 @@ app.get('/api/messages', requireAuth, async (req: Request, res: Response) => {
         : Promise.resolve({ data: [] }),
     ]);
 
-    const lastMsgMap = new Map<string, { body: string; created_at: string }>();
+    const lastMsgMap: any = new Map();
     for (const m of msgsRes.data || []) {
       if (!lastMsgMap.has(m.conversation_id)) {
         lastMsgMap.set(m.conversation_id, { body: m.body, created_at: m.created_at });
@@ -2172,8 +2152,8 @@ app.post('/api/settings', requireAuth, async (req: Request, res: Response) => {
     const { allow_dm_requests, bio, gender } = req.body;
     const db = getDb();
 
-    const pubUpdate: Record<string, any> = {};
-    const privUpdate: Record<string, any> = {};
+    const pubUpdate: { [key: string]: any } = {};
+    const privUpdate: { [key: string]: any } = {};
 
     if (gender !== undefined) {
       const genderCheck = validateMandatoryGender(gender);
