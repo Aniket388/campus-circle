@@ -683,7 +683,6 @@ app.get('/api/posts', requireAuth, async (req: Request, res: Response) => {
           avatar_seed: author?.avatar_seed || author?.alias || 'student',
           avatar_style: author?.avatar_style === 'pink' ? 'pink' : 'blue',
         },
-        },
         room: room ? { id: room.id, name: room.name, slug: room.slug } : null,
         user_vote: voteMap.get(post.id) || 0,
         is_bookmarked: bookmarkSet.has(post.id),
