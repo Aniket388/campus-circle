@@ -143,7 +143,7 @@ const MainAppContent: React.FC = () => {
   }
 
   // Closed private app: unauthenticated students see LandingPage and must sign in or verify @niet.co.in
-  if (!currentUser || activeView === 'landing') {
+  if (!currentUser || activeView === 'landing' || showAuthModal) {
     return (
       <>
         <LandingPage
