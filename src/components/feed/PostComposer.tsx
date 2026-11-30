@@ -228,32 +228,36 @@ export const PostComposer: React.FC<PostComposerProps> = ({
                 )}
               </div>
 
-              {/* Title Input */}
+{!showPollBuilder && (
+           <>
+            {/* Title Input */}
               <div>
                 <input
-                  type="text"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Discussion headline..."
-                  aria-label="Discussion headline"
-                  className="w-full px-4 py-3 neu-input text-sm font-semibold"
-                  maxLength={150}
-                  autoFocus
-                />
-              </div>
+                      type="text"
+                      value={title}
+                      onChange={(e) => setTitle(e.target.value)}
+                      placeholder="Discussion headline..."
+                      aria-label="Discussion headline"
+                      className="w-full px-4 py-3 neu-input text-sm font-semibold"
+                      maxLength={150}
+                      autoFocus
+                    />
+                  </div>
 
-              {/* Post Body */}
-              <div>
-                <textarea
-                  value={body}
-                  onChange={(e) => setBody(e.target.value)}
-                  placeholder="Share details, academic context, or discussion points for NIET students..."
-                  aria-label="Discussion body"
-                  rows={3}
-                  className="w-full px-4 py-3 neu-input text-sm resize-y"
-                  maxLength={2000}
-                />
-              </div>
+                  {/* Post Body */}
+                  <div>
+                    <textarea
+                      value={body}
+                      onChange={(e) => setBody(e.target.value)}
+                      placeholder="Share details, academic context, or discussion points for NIET students..."
+                      aria-label="Discussion body"
+                      rows={3}
+                      className="w-full px-4 py-3 neu-input text-sm resize-y"
+                      maxLength={2000}
+                    />
+                  </div>
+                </>
+              )}
 
               <div className="flex items-center justify-between text-xs text-[var(--neu-muted)]">
                 <span className="flex items-center gap-1.5">
