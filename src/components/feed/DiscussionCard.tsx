@@ -203,7 +203,7 @@ export const DiscussionCard: React.FC<DiscussionCardProps> = ({
             aria-label={`View profile of ${post.author.alias}`}
             className="hover:opacity-90 transition-opacity rounded-xl shrink-0"
           >
-            <Avatar seed={post.author.avatar_seed || post.author.alias} size="sm" />
+            <Avatar seed={post.author.avatar_seed || post.author.alias} avatarStyle={post.author.avatar_style} gender={(post.author as any).gender} size="sm" />
           </button>
 
           <div className="flex items-center gap-2 flex-wrap text-xs text-[var(--neu-muted)] min-w-0">
