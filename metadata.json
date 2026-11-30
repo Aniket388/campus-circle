@@ -1,0 +1,6 @@
+{
+  "name": "Campus Circle",
+  "description": "An anonymous, college-verified student community exclusively for verified NIET students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

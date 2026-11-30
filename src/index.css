@@ -1,0 +1,553 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --neu-base: #E8E8E8;
+    --neu-surface-alt: #DFDFE4;
+    --neu-blue: #C8E0F4;
+    --neu-blue-soft: rgba(200, 224, 244, 0.35);
+    --neu-pink: #F5E0E8;
+    --neu-light: #FFFFFF;
+    --neu-dark: #D0D0D0;
+    --neu-border: rgba(208, 208, 208, 0.7);
+    --neu-hover: rgba(255, 255, 255, 0.42);
+    --neu-accent: #7B68EE;
+    --neu-accent-deep: #624DE3;
+    --neu-accent-text: #5B4BD6;
+    --neu-heading: #3F3F46;
+    --neu-text: #52525B;
+    --neu-muted: #71717A;
+    --neu-success: #15803D;
+    --neu-danger: #DC2626;
+    --neu-danger-strong: #B91C1C;
+    --neu-danger-bg: rgba(254, 226, 226, 0.85);
+    --neu-danger-border: #FECACA;
+    --neu-warn: #B45309;
+    --neu-rose: #9D174D;
+    --neu-info: #2563EB;
+    --neu-nav-bg: rgba(232, 232, 232, 0.94);
+    --neu-nav-shadow: 0 6px 20px rgba(185, 185, 192, 0.55);
+    --neu-bottom-nav-shadow: 0 -6px 20px rgba(185, 185, 192, 0.55);
+    --neu-modal-shadow: -14px -14px 36px rgba(255, 255, 255, 0.85), 14px 14px 36px rgba(175, 175, 184, 0.85);
+    --neu-popover-shadow: -8px -8px 24px rgba(255, 255, 255, 0.9), 8px 8px 24px rgba(175, 175, 184, 0.85);
+    --neu-backdrop: rgba(63, 63, 70, 0.36);
+    --neu-scroll-hover: #B4B4BC;
+  }
+
+  .dark {
+    --neu-base: #1E2028;
+    --neu-surface-alt: #171920;
+    --neu-blue: #243247;
+    --neu-blue-soft: rgba(56, 98, 158, 0.25);
+    --neu-pink: #382636;
+    --neu-light: #2A2D38;
+    --neu-dark: #12141A;
+    --neu-border: rgba(255, 255, 255, 0.08);
+    --neu-hover: rgba(255, 255, 255, 0.06);
+    --neu-accent: #9180F8;
+    --neu-accent-deep: #7B68EE;
+    --neu-accent-text: #ABA0FF;
+    --neu-heading: #F4F4F7;
+    --neu-text: #C9CCD6;
+    --neu-muted: #9398A8;
+    --neu-success: #4ADE80;
+    --neu-danger: #F87171;
+    --neu-danger-strong: #FCA5A5;
+    --neu-danger-bg: rgba(220, 38, 38, 0.16);
+    --neu-danger-border: rgba(248, 113, 113, 0.35);
+    --neu-warn: #FBBF24;
+    --neu-rose: #F472B6;
+    --neu-info: #60A5FA;
+    --neu-nav-bg: rgba(30, 32, 40, 0.92);
+    --neu-nav-shadow: 0 8px 24px rgba(8, 9, 13, 0.65);
+    --neu-bottom-nav-shadow: 0 -8px 24px rgba(8, 9, 13, 0.65);
+    --neu-modal-shadow: -12px -12px 32px rgba(46, 50, 64, 0.52), 14px 14px 36px rgba(8, 9, 13, 0.88);
+    --neu-popover-shadow: -6px -6px 20px rgba(46, 50, 64, 0.48), 8px 8px 24px rgba(8, 9, 13, 0.85);
+    --neu-backdrop: rgba(8, 9, 14, 0.68);
+    --neu-scroll-hover: #3B3F4F;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--neu-base);
+    transition: background-color 180ms ease;
+  }
+
+  body {
+    background: var(--neu-base);
+    color: var(--neu-text);
+    font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--neu-heading);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  /* Universal accessible keyboard focus state */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--neu-accent);
+    outline-offset: 4px;
+  }
+}
+
+/* Soft monochrome scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--neu-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neu-dark);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neu-scroll-hover);
+}
+
+/* Hide scrollbars cleanly on horizontal touch rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ========================================================
+   NEUMORPHISM (SOFT UI) DESIGN SYSTEM — LIGHT & DARK
+   ======================================================== */
+@layer components {
+  .neu-hero-h1 {
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--neu-heading);
+  }
+
+  /* Raised surface: light shadow top-left, dark shadow bottom-right, same colour as the page */
+  .card {
+    padding: 2rem;
+    border-radius: 1.5rem;
+    background: var(--neu-base);
+    box-shadow: -10px -10px 30px var(--neu-light), 10px 10px 30px var(--neu-dark);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+  }
+
+  article.card:hover {
+    transform: translateY(-2px);
+  }
+
+  .neu-card-sm {
+    border-radius: 1.25rem;
+    background: var(--neu-base);
+    box-shadow: -6px -6px 16px var(--neu-light), 6px 6px 16px var(--neu-dark);
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease;
+  }
+
+  .neu-card-interactive {
+    border-radius: 1.5rem;
+    background: var(--neu-base);
+    box-shadow: -8px -8px 22px var(--neu-light), 8px 8px 22px var(--neu-dark);
+    transition: box-shadow 160ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .neu-card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: -10px -10px 26px var(--neu-light), 10px 10px 26px var(--neu-dark);
+  }
+
+  .neu-card-interactive:active {
+    transform: scale(0.985) translateY(0.5px);
+    box-shadow: inset -4px -4px 12px var(--neu-light), inset 4px 4px 12px var(--neu-dark);
+  }
+
+  /* Debossed recessed surface */
+  .inset {
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: var(--neu-base);
+    box-shadow: inset -5px -5px 15px var(--neu-light), inset 5px 5px 15px var(--neu-dark);
+  }
+
+  .neu-inset-sm {
+    border-radius: 0.875rem;
+    background: var(--neu-base);
+    box-shadow: inset -3px -3px 8px var(--neu-light), inset 3px 3px 8px var(--neu-dark);
+  }
+
+  /* Soft tactile button */
+  .button {
+    min-width: 3.5rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.4rem;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--neu-base);
+    color: var(--neu-heading);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-weight: 600;
+    box-shadow: -5px -5px 15px var(--neu-light), 5px 5px 15px var(--neu-dark);
+    transition: box-shadow 150ms ease, color 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .button:hover:not(:disabled) {
+    color: var(--neu-accent);
+    transform: translateY(-1.5px);
+  }
+
+  .button:active:not(:disabled) {
+    transform: scale(0.965) translateY(0.5px);
+    box-shadow: inset -5px -5px 15px var(--neu-light), inset 5px 5px 15px var(--neu-dark);
+  }
+
+  .button:focus-visible {
+    outline: 3px solid var(--neu-accent);
+    outline-offset: 4px;
+  }
+
+  /* Main hero / standalone action is larger so it stands out in a monochrome UI */
+  .button--primary {
+    min-width: 4.5rem;
+    min-height: 3.5rem;
+    padding: 0.85rem 1.85rem;
+    font-size: 1rem;
+    color: #FFFFFF;
+    background: linear-gradient(145deg, #8674F4, #6F5CE6);
+    box-shadow: -6px -6px 16px var(--neu-light), 6px 6px 16px rgba(123, 104, 238, 0.38);
+  }
+
+  .button--primary:hover:not(:disabled) {
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    background: linear-gradient(145deg, #7B68EE, #624DE3);
+    box-shadow: -7px -7px 18px var(--neu-light), 8px 8px 20px rgba(123, 104, 238, 0.45);
+  }
+
+  .button--primary:active:not(:disabled) {
+    transform: scale(0.97) translateY(0.5px);
+    box-shadow: inset -4px -4px 10px rgba(255, 255, 255, 0.25), inset 4px 4px 10px rgba(48, 35, 130, 0.45);
+  }
+
+  /* Compact accent button for primary actions in toolbars & forms */
+  .neu-btn-accent {
+    border: 0;
+    border-radius: 9999px;
+    color: #FFFFFF;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-weight: 600;
+    background: linear-gradient(145deg, #8674F4, #6F5CE6);
+    box-shadow: -4px -4px 12px var(--neu-light), 4px 4px 12px rgba(123, 104, 238, 0.35);
+    transition: box-shadow 150ms ease, filter 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .neu-btn-accent:hover:not(:disabled) {
+    filter: brightness(1.04);
+    transform: translateY(-1.5px);
+  }
+
+  .neu-btn-accent:active:not(:disabled) {
+    transform: scale(0.96) translateY(0.5px);
+    box-shadow: inset -3px -3px 8px rgba(255, 255, 255, 0.25), inset 3px 3px 8px rgba(48, 35, 130, 0.45);
+  }
+
+  /* Soft extruded danger button */
+  .neu-btn-danger {
+    border: 0;
+    border-radius: 9999px;
+    background: var(--neu-base);
+    color: var(--neu-danger);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-weight: 600;
+    box-shadow: -4px -4px 12px var(--neu-light), 4px 4px 12px var(--neu-dark);
+    transition: box-shadow 150ms ease, background-color 150ms ease, color 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .neu-btn-danger:hover:not(:disabled) {
+    background: var(--neu-danger-bg);
+    color: var(--neu-danger-strong);
+    transform: translateY(-1px);
+  }
+
+  .neu-btn-danger:active:not(:disabled) {
+    transform: scale(0.96);
+    box-shadow: inset -4px -4px 10px var(--neu-light), inset 4px 4px 10px var(--neu-dark);
+  }
+
+  /* Tactile circular icon button */
+  .neu-icon-btn {
+    border: 0;
+    border-radius: 9999px;
+    background: var(--neu-base);
+    color: var(--neu-text);
+    box-shadow: -4px -4px 10px var(--neu-light), 4px 4px 10px var(--neu-dark);
+    transition: box-shadow 150ms ease, color 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .neu-icon-btn:hover:not(:disabled) {
+    color: var(--neu-accent);
+    transform: translateY(-1.5px) scale(1.04);
+  }
+
+  .neu-icon-btn:active:not(:disabled) {
+    transform: scale(0.92);
+    box-shadow: inset -3px -3px 8px var(--neu-light), inset 3px 3px 8px var(--neu-dark);
+  }
+
+  /* Pastel tints for small raised icons and badges only, never large surfaces */
+  .chip {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    background: var(--neu-blue);
+    color: var(--neu-heading);
+    box-shadow: -4px -4px 10px var(--neu-light), 4px 4px 10px var(--neu-dark);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .chip--pink {
+    background: var(--neu-pink);
+  }
+
+  .chip--sm {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.75rem;
+    background: var(--neu-blue);
+    color: var(--neu-heading);
+    box-shadow: -3px -3px 8px var(--neu-light), 3px 3px 8px var(--neu-dark);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .chip--sm.chip--pink {
+    background: var(--neu-pink);
+  }
+
+  .neu-card-interactive:hover .chip,
+  .neu-card-interactive:hover .chip--sm,
+  button:hover > .chip,
+  button:hover > .chip--sm {
+    transform: scale(1.06) rotate(-2deg);
+  }
+
+  /* Debossed form inputs */
+  .neu-input {
+    border: 0;
+    border-radius: 1rem;
+    background: var(--neu-base);
+    color: var(--neu-heading);
+    box-shadow: inset -4px -4px 10px var(--neu-light), inset 4px 4px 10px var(--neu-dark);
+    transition: box-shadow 150ms ease;
+  }
+
+  .neu-input::placeholder {
+    color: var(--neu-muted);
+  }
+
+  .neu-input:focus {
+    outline: none;
+    box-shadow: inset -4px -4px 10px var(--neu-light), inset 4px 4px 10px var(--neu-dark), 0 0 0 2px var(--neu-accent);
+  }
+
+  /* Navigation & modal shells */
+  .neu-nav {
+    background: var(--neu-nav-bg);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--neu-nav-shadow);
+  }
+
+  .neu-bottom-nav {
+    background: var(--neu-nav-bg);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--neu-bottom-nav-shadow);
+  }
+
+  .neu-modal {
+    border-radius: 1.75rem;
+    background: var(--neu-base);
+    box-shadow: var(--neu-modal-shadow);
+    animation: neu-pop-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .neu-popover {
+    border-radius: 1.25rem;
+    background: var(--neu-base);
+    box-shadow: var(--neu-popover-shadow);
+    animation: neu-pop-in 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: top right;
+  }
+
+  /* Progress tracks (Polls & step meters) */
+  .progress {
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--neu-base);
+    box-shadow: inset -2px -2px 5px var(--neu-light), inset 2px 2px 5px var(--neu-dark);
+    overflow: hidden;
+  }
+
+  .progress__fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(145deg, #7B68EE, #9370DB);
+    box-shadow: 0 0 10px rgba(123, 104, 238, 0.45);
+    transition: width 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Active recessed tab / nav item */
+  .neu-active-item {
+    background: var(--neu-base);
+    color: var(--neu-accent);
+    font-weight: 600;
+    box-shadow: inset -4px -4px 10px var(--neu-light), inset 4px 4px 10px var(--neu-dark);
+    transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease;
+  }
+
+  /* Raised soft pill for segmented toggles & active controls */
+  .neu-raised-pill {
+    background: var(--neu-base);
+    box-shadow: -3px -3px 8px var(--neu-light), 3px 3px 8px var(--neu-dark);
+    transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease;
+  }
+
+  /* Tactile micro-interaction utility animations */
+  .neu-pressable {
+    transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), color 140ms ease, background-color 140ms ease;
+  }
+
+  .neu-pressable:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .neu-pressable:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .animate-neu-bounce {
+    animation: neu-bounce 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .animate-neu-up {
+    animation: neu-nudge-up 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .animate-neu-down {
+    animation: neu-nudge-down 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes neu-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes neu-bounce {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes neu-nudge-up {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-4px) scale(1.18);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes neu-nudge-down {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(4px) scale(1.18);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  .card,
+  .neu-card-sm,
+  .button,
+  .button--primary,
+  .neu-btn-accent,
+  .neu-btn-danger,
+  .neu-icon-btn,
+  .neu-card-interactive,
+  .neu-active-item,
+  .neu-raised-pill,
+  .neu-pressable,
+  .chip,
+  .chip--sm,
+  .progress__fill {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .neu-modal,
+  .neu-popover,
+  .animate-neu-bounce,
+  .animate-neu-up,
+  .animate-neu-down {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
