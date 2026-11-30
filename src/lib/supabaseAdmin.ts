@@ -1,4 +1,4 @@
-import { createClient, SupabaseClient, User } from '@supabase/supabase-js';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '';
 const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -29,9 +29,6 @@ export const supabaseAdmin: SupabaseClient | null = isServerSupabaseConfigured()
     })
   : null;
 
-/**
- * Ephemeral anon client used strictly for password credential verification on login/password-change.
- */
 export function createAnonAuthClient(): SupabaseClient | null {
   if (!supabaseUrl || !anonKey) return null;
   return createClient(supabaseUrl, anonKey, {
@@ -42,10 +39,7 @@ export function createAnonAuthClient(): SupabaseClient | null {
   });
 }
 
-/**
- * Verifies a Supabase Auth JWT access token sent from the browser.
- */
-export async function verifySupabaseBearerToken(token: string): Promise<User | null> {
+export async function verifySupabaseBearerToken(token: string) {
   if (!supabaseAdmin || !token) return null;
   try {
     const { data, error } = await supabaseAdmin.auth.getUser(token);
@@ -77,11 +71,8 @@ const REQUIRED_TABLES = [
   'bookmarks',
 ] as const;
 
-export async function checkServerSupabaseTables(): Promise<{
-  tablesReady: boolean;
-  tableHealth: Record<string, boolean>;
-}> {
-  const tableHealth: Record<string, boolean> = {};
+export async function checkServerSupabaseTables() {
+  const tableHealth: { [key: string]: boolean } = {};
   if (!supabaseAdmin) {
     for (const t of REQUIRED_TABLES) tableHealth[t] = false;
     return { tablesReady: false, tableHealth };
